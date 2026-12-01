@@ -180,3 +180,7 @@ To remove it: `Unregister-ScheduledTask -TaskName "AirGradient Alarm"`.
 
 Use a `launchd` LaunchAgent in `~/Library/LaunchAgents` with `RunAtLoad` and
 `KeepAlive` set, and the same environment variables.
+
+## Licence
+
+[MIT](LICENSE)
