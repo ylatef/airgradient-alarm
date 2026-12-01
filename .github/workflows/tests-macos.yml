@@ -1,0 +1,21 @@
+name: tests (macOS)
+
+# macOS runners often queue for a long time, so this only runs when started
+# by hand: Actions tab -> "tests (macOS)" -> Run workflow.
+on:
+  workflow_dispatch:
+    inputs:
+      python-version:
+        description: Python version
+        default: "3.14"
+
+jobs:
+  test:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ inputs.python-version }}
+      - run: python -m unittest -v

@@ -107,7 +107,10 @@ The tests cover URL building and validation, token redaction, merging and
 validating thresholds, evaluating readings, the alarm state machine (driven by a
 fake clock), sound rendering and the playback thread, HTTP fetching and error
 handling, and the CLI. The integration tests run against a real HTTP server on
-localhost. GitHub Actions runs the suite on Linux, macOS and Windows.
+localhost. GitHub Actions runs the suite on Linux and Windows for every push
+and pull request. macOS runners often queue for a long time, so the macOS
+workflow only runs when started by hand: **Actions → tests (macOS) → Run
+workflow**.
 
 ### Live testing
 
