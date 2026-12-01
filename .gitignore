@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.log
+
+# Local secrets / configuration - never commit these
+.env
+*.env
+!*.env.example
+token
+token.txt
+*.token
+thresholds.json
+thresholds.local.json

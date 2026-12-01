@@ -1,0 +1,6 @@
+{
+  "pm02_corrected": {"orange": 35.4, "red": 55.4, "label": "PM2.5"},
+  "rco2_corrected": {"orange": 1000, "red": 2000, "label": "CO2"},
+  "tvocIndex":      {"orange": 250,  "red": 400,  "label": "TVOC Index"},
+  "noxIndex":       {"orange": 20,   "red": 100,  "label": "NOx Index"}
+}

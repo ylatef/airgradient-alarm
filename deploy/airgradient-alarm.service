@@ -1,0 +1,27 @@
+# systemd *user* service (user services can reach the desktop audio session).
+#
+#   mkdir -p ~/.config/systemd/user ~/.config/airgradient-alarm
+#   cp deploy/airgradient-alarm.service ~/.config/systemd/user/
+#   cp deploy/airgradient-alarm.env.example ~/.config/airgradient-alarm/env
+#   chmod 600 ~/.config/airgradient-alarm/env      # then edit it
+#   systemctl --user daemon-reload
+#   systemctl --user enable --now airgradient-alarm
+#   sudo loginctl enable-linger "$USER"             # start at boot, before login
+#
+# Logs: journalctl --user -u airgradient-alarm -f
+
+[Unit]
+Description=AirGradient air quality alarm
+Wants=network-online.target
+After=network-online.target sound.target
+
+[Service]
+Type=simple
+EnvironmentFile=%h/.config/airgradient-alarm/env
+# Adjust the path to wherever you cloned the repository.
+ExecStart=/usr/bin/python3 %h/airgradient-alarm/airgradient_alarm.py $AIRGRADIENT_ALARM_ARGS
+Restart=always
+RestartSec=30
+
+[Install]
+WantedBy=default.target
